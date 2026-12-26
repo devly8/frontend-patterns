@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navbar</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0b0e14;
+      color: #0b0e14;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: #131925;
+    }
+
+    .nav a {
+      padding: 12px 16px;
+      color: #edf2f8;
+      text-decoration: none;
+    }
+    .nav .login {
+      border-radius: 12px;
+      background: #f7c873;
+      color: #0b0e14;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="#">logo</a>
+    <div>
+      <a href="#">docs</a>
+      <a href="#">blog</a>
+    </div>
+    <a class="login" href="#">login</a>
+  </nav>
+</body>
+</html>

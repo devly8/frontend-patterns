@@ -1,25 +1,78 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Center anything</title>
+  <title>Center anything | devly</title>
+  <meta name="description" content="Two lines on the parent, and the box sits in the middle whatever its size.">
+  <link rel="stylesheet" href="../assets/site.css">
   <style>
-    * { box-sizing: border-box; margin: 0; }
-    body { font-family: system-ui, sans-serif; background: #0b0e14; color: #0b0e14; }
-
-    .parent {
-      display: grid;
-      place-items: center;
-      min-height: 100vh; /* a height is needed to center vertically */
-    }
-
-    .box { padding: 48px; border-radius: 16px; background: #7cc7f2; font-weight: 700; }
+    :root { --c: #ff4f86; }
+    .intro { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 20px 0 32px; }
+    .intro img { flex: none; width: clamp(92px, 20vw, 210px); height: auto; }
+    .keys { grid-template-columns: repeat(3, 1fr); }
+    .demo { border: 2px solid var(--line); border-radius: 24px; background: var(--panel); overflow: hidden; }
+    .demo iframe { display: block; width: 100%; height: 420px; margin: 0 auto; border: 0; background: #0b0e14; }
+    .demo label { display: flex; align-items: center; gap: 16px; padding: 14px 22px; font-weight: 600; }
+    .demo input { flex: 1; height: 32px; accent-color: var(--c); }
+    .code { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; margin-top: 16px; }
+    .code div { border-radius: 24px; background: var(--panel); overflow: hidden; }
+    .code h2 { display: flex; justify-content: space-between; align-items: center; padding: 14px 14px 0 24px; font-size: 20px; letter-spacing: -.02em; }
+    .code button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--c); color: #080a12; font: 700 15px "Inter", system-ui, sans-serif; cursor: pointer; }
+    pre { padding: 14px 24px 26px; overflow-x: auto; font-size: 14.5px; line-height: 1.65; color: #d3ddea; }
+    mark { padding: 2px 6px; margin: 0 -6px; border-radius: 6px; background: color-mix(in srgb, var(--c) 26%, transparent); color: #fff; }
+    .note { max-width: 62ch; margin: 28px 0 56px; font-size: 18px; }
+    .note code { font-size: .92em; }
+    @media (max-width: 760px) { .code { grid-template-columns: 1fr; } .demo iframe { height: 360px; } pre { font-size: 13.5px; } .intro { align-items: flex-start; gap: 12px; } .keys { gap: 10px; } .key { padding: 12px 12px 16px; border-radius: 18px; } .key strong { font-size: 15px; } .key span { display: none; } }
   </style>
 </head>
 <body>
-  <div class="parent">
-    <div class="box">box</div>
-  </div>
+  <header class="top"><a href="../index.html"><svg viewBox="24 17 52 66" fill="none" stroke-width="9" aria-hidden="true"><rect x="33.5" y="22.5" width="33" height="25" rx="8" stroke="#7cc7f2"/><rect x="29.5" y="47.5" width="41" height="30" rx="9" stroke="#b79cfa"/></svg> All patterns</a><a href="demo/center.html">Open full page</a></header>
+  <main>
+    <div class="intro">
+      <div><h1>Center anything</h1><p class="lead">Two lines on the parent, and the box sits in the middle whatever its size.</p></div>
+      <img src="../assets/key-center.webp" alt="" width="380" height="380">
+    </div>
+    <div class="demo">
+      <iframe id="frame" src="demo/center.html" title="Center anything, live demo"></iframe>
+      <label>Width <input id="width" type="range" min="30" max="100" value="100"></label>
+    </div>
+    <div class="code">
+      <div><h2>CSS <button type="button" data-copy="css">Copy CSS</button></h2><pre id="css" tabindex="0">* { box-sizing: border-box; margin: 0; }
+body {
+  font-family: system-ui, sans-serif;
+  background: #0b0e14;
+  color: #0b0e14;
+}
+
+.parent {
+  <mark>display: grid;</mark>
+  <mark>place-items: center;</mark>
+  min-height: 100vh; /* a height is needed to center vertically */
+}
+
+.box {
+  padding: 48px;
+  border-radius: 16px;
+  background: #7cc7f2;
+  font-weight: 700;
+}</pre></div>
+      <div><h2>HTML <button type="button" data-copy="html">Copy HTML</button></h2><pre id="html" tabindex="0">&lt;div class="parent"&gt;
+  &lt;div class="box"&gt;box&lt;/div&gt;
+&lt;/div&gt;</pre></div>
+    </div>
+    <p class="note">The parent needs a height. Without <code>min-height</code> there is no space to center in.</p>
+    <h2>More layouts</h2>
+    <div class="keys">
+      <a class="key" style="--c:#1e9bff" href="navbar.html"><img src="../assets/key-navbar.webp" alt="" width="380" height="380"><strong>Navbar</strong><span>Logo, links, button</span></a>
+      <a class="key" style="--c:#ffb31a" href="cards.html"><img src="../assets/key-cards.webp" alt="" width="380" height="380"><strong>Responsive cards</strong><span>No media queries</span></a>
+      <a class="key" style="--c:#1fcb7c" href="footer.html"><img src="../assets/key-footer.webp" alt="" width="380" height="380"><strong>Footer at the bottom</strong><span>Even on a short page</span></a>
+    </div>
+  </main>
+  <footer>
+    <a href="https://github.com/devly8/frontend-patterns">All the code on GitHub</a>
+    <a href="https://www.instagram.com/devly.8/">devly.8 on Instagram</a>
+  </footer>
+  <script src="../assets/pattern.js"></script>
 </body>
 </html>

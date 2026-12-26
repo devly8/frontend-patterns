@@ -1,33 +1,56 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>devly | frontend patterns</title>
+  <meta name="description" content="The code behind the reels on devly.8: CSS layouts with live demos, and full projects built with them.">
+  <link rel="stylesheet" href="assets/site.css">
   <style>
-    * { box-sizing: border-box; margin: 0; }
-    body { max-width: 720px; margin: 0 auto; padding: 48px 24px; font-family: system-ui, sans-serif; line-height: 1.5; background: #0b0e14; color: #edf2f8; }
-    h1 { font-size: 40px; letter-spacing: -1px; }
-    h2 { margin: 40px 0 16px; }
-    ul { display: grid; gap: 12px; padding: 0; list-style: none; }
-    a { color: #7cc7f2; }
-    li a { display: block; padding: 16px 20px; border-radius: 14px; background: #131925; color: #edf2f8; text-decoration: none; }
-    li a:hover, li a:focus-visible { background: #263043; }
+    .hero { padding: 28px 0 40px; }
+    section + section { margin-top: 56px; }
+    .shop { display: grid; grid-template-columns: 1fr 1fr; align-items: center; margin-top: 24px; border-radius: 28px; background: #f9b9c6; color: #2b1210; overflow: hidden; }
+    .shop div { padding: 36px; }
+    .shop h3 { font-size: clamp(38px, 5.6vw, 64px); font-weight: 900; letter-spacing: -.055em; line-height: 1; }
+    .shop p { max-width: 34ch; margin: 12px 0 24px; font-size: 18px; }
+    .shop img { display: block; width: 100%; height: auto; }
+    .shop a { display: inline-block; margin: 0 8px 8px 0; padding: 13px 22px; border: 3px solid #2b1210; border-radius: 99px; font-weight: 700; text-decoration: none; }
+    .shop a:first-of-type { background: #2b1210; color: #fff6ee; }
+    .shop :focus-visible { outline-color: #d7263d; }
+    @media (max-width: 720px) { .shop { grid-template-columns: 1fr; } .shop div { padding: 28px 24px 8px; } }
   </style>
 </head>
 <body>
-  <h1>frontend patterns</h1>
-  <p>The code behind the reels on <a href="https://www.instagram.com/devly.8/">devly.8</a>.</p>
-  <h2>01. CSS layouts</h2>
-  <ul>
-    <li><a href="01-css-layouts/center.html">Center anything</a></li>
-    <li><a href="01-css-layouts/navbar.html">Navbar</a></li>
-    <li><a href="01-css-layouts/cards.html">Responsive cards</a></li>
-    <li><a href="01-css-layouts/footer.html">Footer at the bottom</a></li>
-  </ul>
-  <h2>Projects</h2>
-  <ul>
-    <li><a href="projects/coffee-shop/">Slowpour, a coffee shop site</a></li>
-  </ul>
+  <header class="top"><a href="https://www.instagram.com/devly.8/"><svg viewBox="24 17 52 66" fill="none" stroke-width="9" aria-hidden="true"><rect x="33.5" y="22.5" width="33" height="25" rx="8" stroke="#7cc7f2"/><rect x="29.5" y="47.5" width="41" height="30" rx="9" stroke="#b79cfa"/></svg> devly.8</a><a href="https://github.com/devly8/frontend-patterns">GitHub</a></header>
+  <main>
+    <div class="hero">
+      <h1>Frontend patterns</h1>
+      <p class="lead">The code behind the reels. Press a key to see it working, then copy it.</p>
+    </div>
+    <section>
+      <h2>CSS layouts</h2>
+      <div class="keys">
+      <a class="key" style="--c:#ff4f86" href="01-css-layouts/center.html"><img src="assets/key-center.webp" alt="" width="380" height="380"><strong>Center anything</strong><span>Two lines on the parent</span></a>
+      <a class="key" style="--c:#1e9bff" href="01-css-layouts/navbar.html"><img src="assets/key-navbar.webp" alt="" width="380" height="380"><strong>Navbar</strong><span>Logo, links, button</span></a>
+      <a class="key" style="--c:#ffb31a" href="01-css-layouts/cards.html"><img src="assets/key-cards.webp" alt="" width="380" height="380"><strong>Responsive cards</strong><span>No media queries</span></a>
+      <a class="key" style="--c:#1fcb7c" href="01-css-layouts/footer.html"><img src="assets/key-footer.webp" alt="" width="380" height="380"><strong>Footer at the bottom</strong><span>Even on a short page</span></a>
+      </div>
+    </section>
+    <section>
+      <h2>Projects</h2>
+      <div class="shop">
+        <div>
+          <h3>Slowpour</h3>
+          <p>A coffee shop site built with all four layouts. Pick a drink and see what’s inside.</p>
+          <a href="projects/coffee-shop/">Open the site</a><a href="https://github.com/devly8/frontend-patterns/tree/main/projects/coffee-shop">See the code</a>
+        </div>
+        <img src="assets/slowpour.webp" alt="A glass of mocha with its layers labelled: foam, steamed milk, espresso, chocolate" width="900" height="849">
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/devly8/frontend-patterns">All the code on GitHub</a>
+    <a href="https://www.instagram.com/devly.8/">devly.8 on Instagram</a>
+  </footer>
 </body>
 </html>

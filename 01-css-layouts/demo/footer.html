@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Footer at the bottom</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0b0e14;
+      color: #0b0e14;
+    }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main { flex: 1; } /* takes the free space and pushes the footer down */
+
+    header, main, footer { padding: 24px; font-weight: 700; }
+    header { background: #7cc7f2; }
+    main { background: #b79cfa; }
+    footer { background: #f7c873; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>header</header>
+    <main>main</main>
+    <footer>footer</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+@font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root { color-scheme: dark; --bg: #080a12; --panel: #131925; --line: #2b3650; --ink: #f2f6fb; --soft: #a9b7ca; }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+body { max-width: 1128px; margin: 0 auto; padding: 0 24px 56px; background: var(--bg) radial-gradient(circle at 2px 2px, #1b2234 2px, transparent 2.5px) 0 0 / 40px 40px; color: var(--ink); font: 17px/1.55 "Inter", system-ui, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #7cc7f2; outline-offset: 3px; border-radius: 8px; }
+h1 { font-size: clamp(44px, 8vw, 84px); font-weight: 900; letter-spacing: -.055em; line-height: .95; }
+h2 { font-size: 30px; font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
+code, pre { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 80px; }
+.top a { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; text-decoration: none; }
+.top svg { width: 34px; height: 34px; }
+.top a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lead { max-width: 46ch; margin-top: 18px; color: var(--soft); font-size: 20px; }
+footer { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 64px; color: var(--soft); }
+footer a { padding: 8px 0; font-weight: 600; }
+
+/* Keycaps */
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 24px; }
+.key { display: flex; flex-direction: column; padding: 20px 20px 22px; border-radius: 24px; background: radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--c) 34%, transparent), transparent 62%) var(--panel); text-decoration: none; }
+.key img { display: block; width: min(88%, 200px); height: auto; margin: 0 auto 18px; transition: transform .12s; }
+.key:hover img { transform: translateY(5px); }
+.key:active img { transform: translateY(9px) scale(.98); }
+.key strong { font-size: 19px; letter-spacing: -.02em; line-height: 1.2; }
+.key span { margin-top: 4px; color: var(--soft); font-size: 15px; line-height: 1.35; }
+@media (prefers-reduced-motion: reduce) { .key img { transition: none; } }

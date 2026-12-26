@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive cards</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0b0e14;
+      color: #0b0e14;
+    }
+
+    .cards {
+      display: grid;
+      gap: 24px;
+      grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+      padding: 24px;
+    }
+
+    .card {
+      padding: 48px 24px;
+      border-radius: 16px;
+      background: #b79cfa;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="cards">
+    <div class="card">1</div>
+    <div class="card">2</div>
+    <div class="card">3</div>
+    <div class="card">4</div>
+  </div>
+</body>
+</html>
