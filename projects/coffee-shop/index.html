@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slowpour coffee shop</title>
+  <meta name="claude:search" content="A one-page website for Slowpour, a made-up coffee shop. Pick a drink and a large glass fills with its layers of espresso, milk, foam or chocolate. Below: bags of beans, opening hours and a drawn shopfront, in pink, espresso brown and cherry red.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- layout: navbar -->
+  <header class="nav">
+    <a class="logo" href="#top">Slowpour</a>
+    <nav>
+      <a href="#drinks">Drinks</a>
+      <a href="#beans">Beans</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="drinks">
+      <div class="intro">
+        <h1>Pick a coffee, see what’s inside</h1>
+        <p>Most of the menu is one espresso and a different amount of milk. Tap a drink and watch the glass change.</p>
+      </div>
+
+      <div class="picker" id="picker" role="group" aria-label="Drinks"></div>
+
+      <!-- layout: center anything -->
+      <div class="stage">
+        <div class="pour">
+          <div class="glass" id="glass" aria-hidden="true"></div>
+          <svg class="rim" viewBox="0 0 300 460" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M8 6 L40 436 Q42 454 60 454 L240 454 Q258 454 260 436 L292 6" />
+            <path class="shine" d="M42 60 L66 390" />
+          </svg>
+          <div class="labels" id="labels"></div>
+        </div>
+        <p class="note" id="note" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="beans" id="beans">
+      <h2>Take a bag home</h2>
+      <p>250 g, roasted on Mondays. Tell us how you brew and we’ll grind it for you.</p>
+      <!-- layout: responsive cards -->
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div>
+        <h2>Come and sit down</h2>
+        <p>14 Copper Lane, on the corner. Twelve seats inside, four by the window, and dogs are welcome.</p>
+        <dl id="hours"></dl>
+      </div>
+      <svg class="shop" viewBox="0 0 560 420" role="img" aria-label="Drawing of the Slowpour shopfront with a striped awning">
+        <rect x="30" y="50" width="500" height="350" rx="10" fill="#D7263D"/>
+        <text x="280" y="106" text-anchor="middle" fill="#FFF6EE" font-size="46" font-family="Bagel Fat One">Slowpour</text>
+        <rect x="64" y="180" width="288" height="180" rx="8" fill="#FFD9A8"/>
+        <rect x="384" y="180" width="112" height="220" rx="8" fill="#2B1210"/>
+        <rect x="400" y="198" width="80" height="112" rx="6" fill="#FFD9A8"/>
+        <circle cx="402" cy="338" r="6" fill="#E79A45"/>
+        <g id="pendants" stroke="#2B1210" stroke-width="4" fill="#2B1210">
+          <path d="M130 180v34M208 180v34M286 180v34"/>
+          <path d="M112 232a18 18 0 0 1 36 0zM190 232a18 18 0 0 1 36 0zM268 232a18 18 0 0 1 36 0z"/>
+        </g>
+        <rect x="64" y="316" width="288" height="10" fill="#2B1210"/>
+        <g fill="#FFF6EE"><path d="M104 286h40l-5 30h-30zM188 286h40l-5 30h-30z"/></g>
+        <path d="M144 291q16 2 10 14t-13 6M228 291q16 2 10 14t-13 6" fill="none" stroke="#FFF6EE" stroke-width="5"/>
+        <path d="M278 316v-14h36v14z" fill="#E79A45"/><path d="M296 302q-26-10-18-38 20 6 18 38 -2-34 20-36 8 28-20 36" fill="#4E7A4B"/>
+        <g id="awning"></g>
+        <rect x="0" y="400" width="560" height="8" rx="4" fill="#2B1210"/>
+      </svg>
+    </section>
+  </main>
+
+  <!-- layout: footer at the bottom -->
+  <footer>
+    <p class="logo">Slowpour</p>
+    <p>A practice project by <a href="https://www.instagram.com/devly.8/">devly.8</a>. The shop isn’t real, the CSS is.</p>
+    <p><a href="https://github.com/devly8/frontend-patterns/tree/main/projects/coffee-shop">Read the code</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
