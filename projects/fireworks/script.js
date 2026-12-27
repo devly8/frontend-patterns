@@ -13,7 +13,7 @@ const GOLD = [1, 0.5, 0.12], WHITE = [1, 0.86, 0.68], ROSE = [1, 0.16, 0.3], VIO
 const COLORS = [GOLD, ROSE, VIOLET, BLUE, MINT, RED];
 
 let W, H, horizon, unit;
-let rockets = [], sparks = [], queue = [], letters = [], clock = 0, ambient = true, nextAmbient = 0.4, quality = 1, slowness = 0;
+let rockets = [], sparks = [], queue = [], letters = [], clock = 0, ambient = true, nextAmbient = 0.4, quality = 1, watched = 0, frames = 0;
 
 /* ---------- The city, painted once ---------- */
 
@@ -120,16 +120,16 @@ function paintCity() {
   return A;
 }
 
-function resize() {
-  if (W === innerWidth && document.activeElement?.tagName === "INPUT") return; // the phone keyboard opened
+function resize(repaint = true) {
+  if (repaint && W === innerWidth && document.activeElement?.tagName === "INPUT") return; // the phone keyboard opened
   W = innerWidth;
   H = innerHeight;
-  const sharp = Math.min(devicePixelRatio || 1, 2.5, Math.sqrt(2.6e6 / (W * H))) * quality;
+  const sharp = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.7e6 / (W * H))) * quality;
   horizon = Math.round(H * 0.68);
   unit = Math.max(0.85, Math.min(Math.min(W, H * 0.85) / 420, 1.9)); // 1 on a phone, bigger on a laptop
   canvas.width = Math.round(W * sharp);
   canvas.height = Math.round(H * sharp);
-  sky?.size(W, H, horizon, paintCity());
+  sky?.size(W, H, horizon, repaint && paintCity());
 }
 
 /* ---------- Sparks ---------- */
@@ -388,13 +388,17 @@ function draw(dt) {
 
 let before = 0;
 function frame(now) {
-  const dt = Math.min(0.04, (now - before) / 1000 || 0.016);
+  const real = (now - before) / 1000 || 0.016, dt = Math.min(0.06, real);
   before = now;
   step(dt);
   draw(dt);
   // on a slow phone, draw fewer pixels instead of fewer frames
-  slowness = Math.max(0, slowness + (dt > 0.024 ? 1 : -1));
-  if (slowness > 45 && quality > 0.5) { quality *= 0.75; slowness = 0; const w = W; W = 0; resize(); W = w; }
+  watched += Math.min(real, 0.5);
+  frames++;
+  if (watched > 0.6) {
+    if (watched / frames > 0.023 && quality > 0.45) { quality *= Math.max(0.6, Math.sqrt(0.017 / (watched / frames))); resize(false); }
+    watched = frames = 0;
+  }
   requestAnimationFrame(frame);
 }
 
@@ -510,7 +514,7 @@ function readLink() {
   view("gift");
 }
 addEventListener("hashchange", readLink);
-addEventListener("resize", resize);
+addEventListener("resize", () => resize());
 canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); sky = null; });
 canvas.addEventListener("webglcontextrestored", () => { sky = makeSky(canvas); W = 0; resize(); });
 if (!sky) document.body.dataset.plain = "on"; // very old browsers: show the name as text
