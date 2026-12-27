@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fireworks with your name</title>
+  <meta name="description" content="Write a name, light it, and send the sky to someone.">
+  <meta property="og:title" content="Someone sent you fireworks">
+  <meta property="og:description" content="Open it with the sound on.">
+  <meta property="og:image" content="https://devly8.github.io/frontend-patterns/projects/fireworks/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-view="make">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <p id="said" class="sr" aria-live="polite"></p>
+
+  <header>
+    <a href="../../index.html">devly.8</a>
+    <button type="button" id="sound" aria-pressed="true">Sound on</button>
+  </header>
+
+  <!-- 1. Write a name -->
+  <form class="make" id="make" autocomplete="off">
+    <h1>Put a name in the sky</h1>
+    <div class="panel">
+      <label for="name">Name</label>
+      <input id="name" maxlength="20" placeholder="Someone you love" enterkeyhint="go" required>
+      <label for="note">Your message</label>
+      <input id="note" maxlength="60" value="Happy new year" enterkeyhint="go">
+      <button type="submit" class="main">Light it</button>
+    </div>
+  </form>
+
+  <!-- 2. What the other person sees first -->
+  <section class="gift">
+    <h1>Someone sent you fireworks</h1>
+    <div class="panel"><button type="button" class="main" id="open">Look up</button></div>
+  </section>
+
+  <p class="plain" id="plain" aria-hidden="true"></p>
+
+  <!-- 3. The message, on the water -->
+  <p class="note" id="message"></p>
+
+  <!-- 4. After the show -->
+  <section class="after">
+    <div class="panel row" id="mine">
+      <button type="button" class="main" id="copy">Copy the link to send</button>
+      <button type="button" id="again">Watch again</button>
+      <button type="button" id="edit">Change name</button>
+    </div>
+    <div class="panel row" id="theirs">
+      <button type="button" class="main" id="reply">Send one back</button>
+      <button type="button" id="again2">Watch again</button>
+    </div>
+  </section>
+
+  <script src="sky.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

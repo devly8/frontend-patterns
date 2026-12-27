@@ -16,6 +16,9 @@
     .shop img { display: block; width: 100%; height: auto; }
     .shop a { display: inline-block; margin: 0 8px 8px 0; padding: 13px 22px; border: 3px solid #2b1210; border-radius: 99px; font-weight: 700; text-decoration: none; }
     .shop a:first-of-type { background: #2b1210; color: #fff6ee; }
+    .night { background: #0b0f2e; color: #fff4e2; }
+    .night a { border-color: #fff4e2; }
+    .night a:first-of-type { border-color: #ffc24a; background: #ffc24a; color: #1b1030; }
     .shop :focus-visible { outline-color: #d7263d; }
     @media (max-width: 720px) { .shop { grid-template-columns: 1fr; } .shop div { padding: 28px 24px 8px; } }
   </style>
@@ -38,6 +41,14 @@
     </section>
     <section>
       <h2>Projects</h2>
+      <div class="shop night">
+        <div>
+          <h3>Fireworks with your name</h3>
+          <p>Write a name, watch it light up the sky, and send the link to someone.</p>
+          <a href="projects/fireworks/">Light one</a><a href="https://github.com/devly8/frontend-patterns/tree/main/projects/fireworks">See the code</a>
+        </div>
+        <img src="assets/fireworks.webp" alt="The name Mia written in fireworks over a city by the water" width="900" height="790">
+      </div>
       <div class="shop">
         <div>
           <h3>Slowpour</h3>

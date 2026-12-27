@@ -17,8 +17,9 @@ See it live: https://devly8.github.io/frontend-patterns/
 
 | Project | What's in it |
 | --- | --- |
+| [Fireworks with your name](projects/fireworks/) | Write a name, watch it in the sky, send the link. WebGL, no libraries |
 | [Slowpour](projects/coffee-shop/) | A one-page site for a made-up coffee shop, built with the four layouts above |
 
-Fonts are Inter, JetBrains Mono, Bagel Fat One and Figtree, all under the SIL Open Font License.
+Fonts are Inter, JetBrains Mono, Fraunces, Instrument Sans, Bagel Fat One and Figtree, all under the SIL Open Font License.
 
 No build step and no dependencies.
