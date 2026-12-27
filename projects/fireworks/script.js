@@ -13,7 +13,7 @@ const GOLD = [1, 0.5, 0.12], WHITE = [1, 0.86, 0.68], ROSE = [1, 0.16, 0.3], VIO
 const COLORS = [GOLD, ROSE, VIOLET, BLUE, MINT, RED];
 
 let W, H, horizon, unit;
-let rockets = [], sparks = [], queue = [], letters = [], clock = 0, ambient = true, nextAmbient = 0.4, quality = 1, watched = 0, frames = 0;
+let rockets = [], sparks = [], queue = [], letters = [], clock = 0, ambient = true, nextAmbient = 0.4, quality = 1, watched = 0, frames = 0, tried = 0;
 
 /* ---------- The city, painted once ---------- */
 
@@ -393,10 +393,12 @@ function frame(now) {
   step(dt);
   draw(dt);
   // on a slow phone, draw fewer pixels instead of fewer frames
-  watched += Math.min(real, 0.5);
-  frames++;
-  if (watched > 0.6) {
-    if (watched / frames > 0.023 && quality > 0.45) { quality *= Math.max(0.6, Math.sqrt(0.017 / (watched / frames))); resize(false); }
+  if (real < 0.1) { watched += real; frames++; }
+  if (watched > 0.8) {
+    const average = watched / frames;
+    if (tried && average > tried * 0.85) { quality = 1; tried = -1; resize(false); } // it didn't help: the browser is the limit
+    else if (tried >= 0 && average > 0.023 && quality > 0.55) { tried = average; quality *= 0.75; resize(false); }
+    else if (tried > 0) tried = 0;
     watched = frames = 0;
   }
   requestAnimationFrame(frame);
