@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS, start to finish | devly</title>
+<meta name="description" content="Sixteen CSS topics on one page, each with something to play with and code to copy.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="../"><svg viewBox="24 17 52 66" fill="none" stroke-width="9" aria-hidden="true"><rect x="33.5" y="22.5" width="33" height="25" rx="8" stroke="#7cc7f2"/><rect x="29.5" y="47.5" width="41" height="30" rx="9" stroke="#b79cfa"/></svg> devly.8</a>
+  <a href="https://github.com/devly8/frontend-patterns/tree/main/css">Code on GitHub</a>
+</header>
+<h1>CSS, start to finish</h1>
+<p class="lead">Sixteen topics in 28 days, all on this page. Each one has something to play with and code to copy.</p>
+
+<nav class="topics" aria-label="Topics"><ol id="topics"></ol></nav>
+
+<main>
+<section id="selectors" style="--c:#ff5a4d">
+  <h2>Selectors and their score</h2>
+  <p>When two rules want the same element, the browser compares three numbers: ids, classes, tags. It reads from the left, and the first bigger number wins. If everything is equal, the rule written last wins.</p>
+  <div class="play">
+    <div class="duel">
+      <label>Rule one <input id="s1" value=".shop .card .cta" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+      <output id="o1" class="score" for="s1"></output>
+      <label>Rule two, written later <input id="s2" value="#buy" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+      <output id="o2" class="score" for="s2"></output>
+    </div>
+    <p id="verdict" class="verdict" role="status"></p>
+  </div>
+  <table>
+    <tr><th>You write</th><th>It picks</th><th>Score</th></tr>
+    <tr><td><code>*</code></td><td>everything</td><td>0 0 0</td></tr>
+    <tr><td><code>button</code></td><td>every button</td><td>0 0 1</td></tr>
+    <tr><td><code>.cta</code></td><td>class="cta"</td><td>0 1 0</td></tr>
+    <tr><td><code>[type="email"]</code></td><td>that attribute</td><td>0 1 0</td></tr>
+    <tr><td><code>.cta:hover</code></td><td>.cta under the pointer</td><td>0 2 0</td></tr>
+    <tr><td><code>.card > p</code></td><td>p directly inside .card</td><td>0 1 1</td></tr>
+    <tr><td><code>h2 + p</code></td><td>the p right after an h2</td><td>0 0 2</td></tr>
+    <tr><td><code>#buy</code></td><td>id="buy"</td><td>1 0 0</td></tr>
+    <tr><td><code>:where(#buy)</code></td><td>id="buy", without the points</td><td>0 0 0</td></tr>
+  </table>
+  <p>Styles written in the HTML <code>style</code> attribute beat all of these, and <code>!important</code> beats that. Use classes and you rarely need either.</p>
+  <div class="code"><button type="button">Copy</button><pre><code>.cta      { background: blue; }
+.cta.sale { background: red; }  /* two classes beat one */</code></pre></div>
+</section>
+
+<section id="box-model" style="--c:#ffb31a">
+  <h2>The box model</h2>
+  <p>Every element is content, padding, border and margin, one around the other. By default <code>width</code> only measures the content. With <code>border-box</code> it measures up to the border.</p>
+  <div class="play box">
+    <form id="box">
+      <label>width <output></output><input type="range" name="width" min="120" max="300" value="300"></label>
+      <label>padding <output></output><input type="range" name="padding" min="0" max="50" value="20"></label>
+      <label>border <output></output><input type="range" name="border" min="0" max="20" value="5"></label>
+      <label>margin <output></output><input type="range" name="margin" min="0" max="40" value="20"></label>
+      <label class="check"><input type="checkbox" name="sizing"> box-sizing: border-box</label>
+    </form>
+    <div class="stage"><div class="m"><div class="b"><div class="p"><div class="w"></div></div></div></div></div>
+    <p id="sum" class="verdict" role="status"></p>
+  </div>
+  <div class="code"><button type="button">Copy</button><pre><code>*, *::before, *::after {
+  box-sizing: border-box;
+}</code></pre></div>
+  <p>Margins of stacked blocks overlap, and the bigger one wins: 30px above 20px gives 30px, not 50. Use <code>gap</code> in flex and grid when you want spaces that never collapse.</p>
+</section>
+</main>
+<footer><a href="../01-css-layouts/center.html">Center anything</a><a href="../01-css-layouts/navbar.html">Navbar</a><a href="../01-css-layouts/cards.html">Responsive cards</a><a href="../01-css-layouts/footer.html">Footer at the bottom</a><a href="https://www.instagram.com/devly.8/">Instagram</a></footer>
+<script src="script.js"></script>
+</body>
+</html>

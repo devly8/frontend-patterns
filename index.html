@@ -37,6 +37,7 @@
 
     .layouts { grid-area: keys; display: flex; flex-direction: column; padding: 10px 10px 6px; background: var(--panel); }
     .layouts h2 { padding: 0 6px; }
+    .layouts .all { display: inline; font: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
     .layouts div { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / repeat(4, 1fr); gap: 2px; margin-top: 2px; }
     .layouts a { min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 1.25; text-decoration: none; }
     .layouts img { flex: 0 1 auto; min-height: 0; width: 100%; height: auto; max-height: 150px; object-fit: contain; transition: transform .12s; }
@@ -83,7 +84,7 @@
       <div><h2>Slowpour</h2><p>A coffee shop site</p></div>
     </a>
     <section class="layouts">
-      <h2>CSS layouts</h2>
+      <h2><a class="all" href="css/">28 days of CSS</a></h2>
       <div>
         <a href="01-css-layouts/center.html"><img src="assets/key-center.webp" alt="" width="358" height="358">Center</a>
         <a href="01-css-layouts/navbar.html"><img src="assets/key-navbar.webp" alt="" width="358" height="358">Navbar</a>
