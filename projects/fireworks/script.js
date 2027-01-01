@@ -509,6 +509,7 @@ $("sound").onclick = () => {
 function readLink() {
   const link = new URLSearchParams(location.hash.slice(1));
   const to = (link.get("to") || "").trim().slice(0, 20);
+  if (link.get("name")) $("name").value = link.get("name").trim().slice(0, 20); // typed on the home page
   if (!to) return;
   $("name").value = to;
   $("note").value = (link.get("say") || "").slice(0, 60);

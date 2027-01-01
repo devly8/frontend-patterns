@@ -3,65 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>devly | frontend patterns</title>
-  <meta name="description" content="The code behind the reels on devly.8: CSS layouts with live demos, and full projects built with them.">
+  <title>devly | free code from the reels</title>
+  <meta name="description" content="Everything from the devly.8 reels on one screen: a foggy window you can write on, fireworks with your name, a coffee shop site and four CSS layouts. Free code.">
+  <meta property="og:title" content="devly | free code from the reels">
+  <meta property="og:image" content="https://devly8.github.io/frontend-patterns/projects/foggy-window/og.jpg">
   <link rel="stylesheet" href="assets/site.css">
   <style>
-    .hero { padding: 28px 0 40px; }
-    section + section { margin-top: 56px; }
-    .shop { display: grid; grid-template-columns: 1fr 1fr; align-items: center; margin-top: 24px; border-radius: 28px; background: #f9b9c6; color: #2b1210; overflow: hidden; }
-    .shop div { padding: 36px; }
-    .shop h3 { font-size: clamp(38px, 5.6vw, 64px); font-weight: 900; letter-spacing: -.055em; line-height: 1; }
-    .shop p { max-width: 34ch; margin: 12px 0 24px; font-size: 18px; }
-    .shop img { display: block; width: 100%; height: auto; }
-    .shop a { display: inline-block; margin: 0 8px 8px 0; padding: 13px 22px; border: 3px solid #2b1210; border-radius: 99px; font-weight: 700; text-decoration: none; }
-    .shop a:first-of-type { background: #2b1210; color: #fff6ee; }
-    .night { background: #0b0f2e; color: #fff4e2; }
-    .night a { border-color: #fff4e2; }
-    .night a:first-of-type { border-color: #ffc24a; background: #ffc24a; color: #1b1030; }
-    .shop :focus-visible { outline-color: #d7263d; }
-    @media (max-width: 720px) { .shop { grid-template-columns: 1fr; } .shop div { padding: 28px 24px 8px; } }
+    /* One screen, no scrolling: the page is exactly as tall as the window and the cards share it */
+    body { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 0; max-width: 1240px; height: 100svh; min-height: 540px; padding: 0 16px 16px; }
+    .top { min-height: 54px; }
+    .top .git { min-height: 38px; padding: 0 16px; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: 15px; }
+    h1 { padding: 2px 0 12px; font-size: clamp(27px, 7.6vw, 52px); font-weight: 850; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+
+    main { display: grid; gap: 12px; grid-template: "win win" minmax(0, 1.5fr) "fire shop" minmax(0, 1fr) "keys keys" minmax(0, .72fr) / minmax(0, 1fr) minmax(0, 1fr); }
+    main > * { position: relative; border-radius: 22px; overflow: hidden; }
+    h2 { font-size: clamp(19px, 2.4vw, 30px); }
+
+    .win { grid-area: win; }
+    .fire { grid-area: fire; }
+    .win, .fire { display: flex; align-items: flex-end; background: #10131f; color: #fff; text-decoration: none; }
+    .win img, .fire img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; transition: transform .4s; }
+    .fire img { object-position: 50% 20%; }
+    .win:hover img, .fire:hover img { transform: scale(1.03); }
+    .win div, .fire div { position: relative; width: 100%; padding: 44px 16px 14px; background: linear-gradient(#04061400, #040614d9 62%); }
+    .win p, .fire p { margin-top: 3px; font-size: 14px; font-weight: 500; line-height: 1.3; }
+    .win p { font-size: 16px; }
+
+    .shop { grid-area: shop; display: block; background: #f9b9c6; color: #2b1210; text-decoration: none; }
+    .shop img { position: absolute; right: 7%; bottom: -5px; width: auto; height: 64%; max-width: none; transition: transform .15s; }
+    .shop:hover img { transform: translateY(-5px); }
+    .shop div { position: relative; padding: 14px 16px; }
+    .shop p { margin-top: 3px; font-size: 14px; font-weight: 500; line-height: 1.3; }
+
+    .layouts { grid-area: keys; display: flex; flex-direction: column; padding: 10px 10px 6px; background: var(--panel); }
+    .layouts h2 { padding: 0 6px; }
+    .layouts div { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / repeat(4, 1fr); gap: 2px; margin-top: 2px; }
+    .layouts a { min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 1.25; text-decoration: none; }
+    .layouts img { flex: 0 1 auto; min-height: 0; width: 100%; height: auto; max-height: 150px; object-fit: contain; transition: transform .12s; }
+    .layouts a:hover img { transform: translateY(3px); }
+
+    @media (min-width: 760px) {
+      body { padding: 0 32px 32px; }
+      .top { min-height: 76px; }
+      h1 { padding-bottom: 20px; }
+      main { gap: 18px; grid-template: "win fire shop" minmax(0, 1.25fr) "win keys keys" minmax(0, 1fr) / minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
+      main > * { border-radius: 28px; }
+      .win div { padding: 90px 28px 26px; }
+      .win p { margin-top: 6px; font-size: 19px; }
+      .fire div { padding: 60px 22px 20px; }
+      .fire p { font-size: 16px; }
+      .shop div { padding: 22px; }
+      .shop p { margin-top: 5px; font-size: 16px; }
+      .shop img { height: 66%; right: 10%; }
+      .layouts { padding: 24px 20px 16px; }
+      .layouts h2 { padding: 0 8px; }
+      .layouts div { margin-top: 8px; }
+      .layouts a { font-size: 15px; padding-bottom: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) { img { transition: none !important; } }
   </style>
 </head>
 <body>
-  <header class="top"><a href="https://www.instagram.com/devly.8/"><svg viewBox="24 17 52 66" fill="none" stroke-width="9" aria-hidden="true"><rect x="33.5" y="22.5" width="33" height="25" rx="8" stroke="#7cc7f2"/><rect x="29.5" y="47.5" width="41" height="30" rx="9" stroke="#b79cfa"/></svg> devly.8</a><a href="https://github.com/devly8/frontend-patterns">GitHub</a></header>
+  <header class="top">
+    <a href="https://www.instagram.com/devly.8/"><svg viewBox="24 17 52 66" fill="none" stroke-width="9" aria-hidden="true"><rect x="33.5" y="22.5" width="33" height="25" rx="8" stroke="#7cc7f2"/><rect x="29.5" y="47.5" width="41" height="30" rx="9" stroke="#b79cfa"/></svg> devly.8</a>
+    <a class="git" href="https://github.com/devly8/frontend-patterns">All the code</a>
+  </header>
+  <h1>Free code from the reels</h1>
   <main>
-    <div class="hero">
-      <h1>Frontend patterns</h1>
-      <p class="lead">The code behind the reels. Press a key to see it working, then copy it.</p>
-    </div>
-    <section>
-      <h2>Projects</h2>
-      <div class="shop night">
-        <div>
-          <h3>Fireworks with your name</h3>
-          <p>Write a name, watch it light up the sky, and send the link to someone.</p>
-          <a href="projects/fireworks/">Light one</a><a href="https://github.com/devly8/frontend-patterns/tree/main/projects/fireworks">See the code</a>
-        </div>
-        <img src="assets/fireworks.webp" alt="The name Mia written in fireworks over a city by the water" width="900" height="790">
-      </div>
-      <div class="shop">
-        <div>
-          <h3>Slowpour</h3>
-          <p>A coffee shop site built with all four layouts. Pick a drink and see what’s inside.</p>
-          <a href="projects/coffee-shop/">Open the site</a><a href="https://github.com/devly8/frontend-patterns/tree/main/projects/coffee-shop">See the code</a>
-        </div>
-        <img src="assets/slowpour.webp" alt="A glass of mocha with its layers labelled: foam, steamed milk, espresso, chocolate" width="900" height="849">
-      </div>
-    </section>
-    <section>
+    <a class="win" href="projects/foggy-window/">
+      <img src="assets/window.webp" alt="2027 written by finger on a foggy window, city lights behind it" width="1080" height="1180">
+      <div><h2>Write on the window</h2><p>A foggy window, zero photos</p></div>
+    </a>
+    <a class="fire" href="projects/fireworks/">
+      <img src="assets/fireworks-wide.webp" alt="" width="1400" height="1280">
+      <div><h2>Fireworks</h2><p>With your name</p></div>
+    </a>
+    <a class="shop" href="projects/coffee-shop/">
+      <img src="assets/glass.webp" alt="" width="520" height="780">
+      <div><h2>Slowpour</h2><p>A coffee shop site</p></div>
+    </a>
+    <section class="layouts">
       <h2>CSS layouts</h2>
-      <div class="keys">
-      <a class="key" style="--c:#ff4f86" href="01-css-layouts/center.html"><img src="assets/key-center.webp" alt="" width="380" height="380"><strong>Center anything</strong><span>Two lines on the parent</span></a>
-      <a class="key" style="--c:#1e9bff" href="01-css-layouts/navbar.html"><img src="assets/key-navbar.webp" alt="" width="380" height="380"><strong>Navbar</strong><span>Logo, links, button</span></a>
-      <a class="key" style="--c:#ffb31a" href="01-css-layouts/cards.html"><img src="assets/key-cards.webp" alt="" width="380" height="380"><strong>Responsive cards</strong><span>No media queries</span></a>
-      <a class="key" style="--c:#1fcb7c" href="01-css-layouts/footer.html"><img src="assets/key-footer.webp" alt="" width="380" height="380"><strong>Footer at the bottom</strong><span>Even on a short page</span></a>
+      <div>
+        <a href="01-css-layouts/center.html"><img src="assets/key-center.webp" alt="" width="358" height="358">Center</a>
+        <a href="01-css-layouts/navbar.html"><img src="assets/key-navbar.webp" alt="" width="358" height="358">Navbar</a>
+        <a href="01-css-layouts/cards.html"><img src="assets/key-cards.webp" alt="" width="358" height="358">Cards</a>
+        <a href="01-css-layouts/footer.html"><img src="assets/key-footer.webp" alt="" width="358" height="358">Footer</a>
       </div>
     </section>
   </main>
-  <footer>
-    <a href="https://github.com/devly8/frontend-patterns">All the code on GitHub</a>
-    <a href="https://www.instagram.com/devly.8/">devly.8 on Instagram</a>
-  </footer>
 </body>
 </html>
