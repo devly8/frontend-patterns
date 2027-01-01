@@ -67,6 +67,38 @@
 }</code></pre></div>
   <p>Margins of stacked blocks overlap, and the bigger one wins: 30px above 20px gives 30px, not 50. Use <code>gap</code> in flex and grid when you want spaces that never collapse.</p>
 </section>
+<section id="units" style="--c:#4fd08b">
+  <h2>Units</h2>
+  <p>Use <code>rem</code> for text and spacing. It follows the font size the reader chose in the browser, and <code>px</code> does not. Use <code>px</code> for borders, <code>%</code> for a share of the parent and <code>svh</code> for screen height on phones.</p>
+  <div class="play">
+    <label>Screen width <output id="uw"></output><input id="us" type="range" min="320" max="1600" value="390"></label>
+    <p class="verdict" id="ut">Breakfast until noon</p>
+    <p id="uo" role="status"></p>
+  </div>
+  <div class="code"><button type="button">Copy</button><pre><code>h1 { font-size: clamp(2rem, 1rem + 4vw, 4rem); }</code></pre></div>
+  <p><code>em</code> uses the font size of the parent, so it grows again on every nested level. Use it for space that should follow its own text, like the padding of a button.</p>
+</section>
+
+<section id="color" style="--c:#fff">
+  <h2>Color and type</h2>
+  <p>Normal text needs a contrast of at least 4.5 to 1 with its background. Large text, from 24px, or 18.66px bold, needs 3 to 1.</p>
+  <div class="play">
+    <div class="pick">
+      <label>Text <input id="c1" type="color" value="#8a8a8a"></label>
+      <label>Background <input id="c2" type="color" value="#ffffff"></label>
+      <strong id="cr"></strong>
+    </div>
+    <p id="ct">Your order is on its way. You can change the delivery address until Friday at noon.</p>
+    <p class="verdict" id="cv" role="status"></p>
+  </div>
+  <div class="code"><button type="button">Copy</button><pre><code>:root { --brand: #2563eb; }
+.cta { background: var(--brand); }
+.cta:hover { background: color-mix(in oklch, var(--brand), black 20%); }
+
+body { font-size: 1rem; line-height: 1.5; }
+p    { max-width: 65ch; }
+h1   { line-height: 1.1; text-wrap: balance; }</code></pre></div>
+</section>
 </main>
 <footer><a href="../01-css-layouts/center.html">Center anything</a><a href="../01-css-layouts/navbar.html">Navbar</a><a href="../01-css-layouts/cards.html">Responsive cards</a><a href="../01-css-layouts/footer.html">Footer at the bottom</a><a href="https://www.instagram.com/devly.8/">Instagram</a></footer>
 <script src="script.js"></script>

@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 
 /* Topics: a finished one has an id to jump to, the rest show their date */
-const topics = [['Selectors and score', 4, 'selectors'], ['Box model', 5, 'box-model'], ['Units', 7], ['Color and type', 8], ['Position and z-index', 11], ['Flexbox', 12], ['Grid', 14], ['Responsive pages', 15], ['Backgrounds', 18], ['Borders, shadows, filters', 19], [':hover, ::before, :has()', 21], ['Transforms and transitions', 22], ['Animation', 25], ['Scroll effects', 26], ['Variables and nesting', 28], ['Dark mode and forms', 29]];
+const topics = [['Selectors and score', 4, 'selectors'], ['Box model', 5, 'box-model'], ['Units', 7, 'units'], ['Color and type', 8, 'color'], ['Position and z-index', 11], ['Flexbox', 12], ['Grid', 14], ['Responsive pages', 15], ['Backgrounds', 18], ['Borders, shadows, filters', 19], [':hover, ::before, :has()', 21], ['Transforms and transitions', 22], ['Animation', 25], ['Scroll effects', 26], ['Variables and nesting', 28], ['Dark mode and forms', 29]];
 $('topics').innerHTML = topics.map(([name, day, id]) => id ? `<li><a href="#${id}">${name}</a></li>` : `<li class="later">${name}<time datetime="2027-01-${String(day).padStart(2, '0')}">Jan ${day}</time></li>`).join('');
 
 /* Counts ids, classes and tags the way the browser does */
@@ -57,3 +57,21 @@ document.querySelectorAll('.code button').forEach(b => b.onclick = async () => {
   try { await navigator.clipboard.writeText(b.nextElementSibling.innerText); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; }
   setTimeout(() => b.textContent = 'Copy', 1500);
 });
+
+/* Units: the clamp() from the code block, worked out for the chosen screen */
+function units() {
+  const w = +$('us').value, size = Math.min(64, Math.max(32, 16 + w * .04));
+  $('uw').textContent = w + 'px'; $('ut').style.fontSize = size + 'px';
+  $('uo').textContent = `The title is ${Math.round(size)}px. ` + (size === 32 ? 'This is the smallest it gets.' : size === 64 ? 'This is the biggest it gets.' : 'It follows the screen.');
+}
+$('us').oninput = units; units();
+
+/* Contrast, as WCAG defines it */
+const light = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+function contrast() {
+  const [a, b] = [light($('c1').value), light($('c2').value)], r = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+  $('ct').style.color = $('c1').value; $('ct').style.background = $('c2').value;
+  $('cr').textContent = (Math.floor(r * 10) / 10).toFixed(1);
+  $('cv').textContent = r >= 4.5 ? 'Passes for all text.' : r >= 3 ? 'Only for large text.' : 'Too low. Hard to read.';
+}
+$('c1').oninput = $('c2').oninput = contrast; contrast();
